@@ -8,21 +8,38 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import type { ClothingItem } from "@/lib/types"
 
-export function CardImage({
-  src,
-  title,
-  desc,
-}: {
-  src: string
-  title: string
-  desc: string
-}) {
+const items: ClothingItem[] = [
+  {
+    id: "1",
+    src: "../src/assets/shirt1.png",
+    name: "Green Tea Cotton-Blend T-Shirt",
+    brand: "AriZona x GOAT USA",
+    type: "shirt",
+  },
+  {
+    id: "2",
+    src: "../src/assets/shirt2.png",
+    name: "Short-Sleeve Button-Up Shirt",
+    brand: "American Eagle",
+    type: "shirt",
+  },
+  {
+    id: "3",
+    src: "../src/assets/shirt3.png",
+    name: "Boxy Heavyweight Washed Cotton Crew T-Shirt",
+    brand: "Hollister",
+    type: "shirt",
+  },
+]
+
+export function CardImage({ item }: { item: ClothingItem }) {
   return (
     <Card className="relative mx-auto w-full max-w-sm pt-0">
       <div className="absolute inset-0 z-30 aspect-video" />
       <img
-        src={src}
+        src={item.src}
         alt="Shirt"
         className="relative z-20 aspect-video w-full object-contain p-2"
       />
@@ -30,8 +47,8 @@ export function CardImage({
         <CardAction>
           <Badge variant="secondary">Featured</Badge>
         </CardAction>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{desc}</CardDescription>
+        <CardTitle>{item.name}</CardTitle>
+        <CardDescription>{item.brand}</CardDescription>
       </CardHeader>
     </Card>
   )
@@ -40,17 +57,12 @@ export function CardImage({
 export function App() {
   return (
     <div className="flex flex-col gap-4">
-      <p>Untitled Fits</p>
-      <CardImage
-        src={"../src/assets/shirt1.png"}
-        title={"Green Tea Cotton-Blend T-Shirt"}
-        desc={"AriZona x GOAT USA"}
-      />
-      <CardImage
-        src={"../src/assets/shirt2.png"}
-        title={"Short-Sleeve Button-Up Shirt"}
-        desc={"American Eagle"}
-      />
+      <div className="flex flex-col items-center bg-zinc-800 p-4">
+        <p className="font-bold">untitled_fits</p>
+      </div>
+      {items.map((item) => (
+        <CardImage key={item.id} item={item} />
+      ))}
     </div>
   )
 }
