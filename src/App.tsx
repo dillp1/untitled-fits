@@ -1,5 +1,4 @@
 import { Badge } from "@/components/ui/badge"
-//import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
@@ -8,9 +7,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import type { ClothingItem } from "@/lib/types"
+import type { ClothingItem, NewClothingItem } from "@/lib/types"
+import { AddItemDialogButton } from "./components/AddItemDialogButton"
+import { useState } from "react"
 
-const items: ClothingItem[] = [
+const initialItems: ClothingItem[] = [
   {
     id: "1",
     src: "../src/assets/shirt1.png",
@@ -55,14 +56,26 @@ export function CardImage({ item }: { item: ClothingItem }) {
 }
 
 export function App() {
+  const [items, setItems] = useState<ClothingItem[]>(initialItems)
+
+  const handleAddItem = (item: NewClothingItem) => {
+    setItems((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), ...item, src: "../src/assets/shirt1.png" },
+    ])
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-center bg-zinc-800 p-4">
         <p className="font-bold">untitled_fits</p>
       </div>
-      {items.map((item) => (
-        <CardImage key={item.id} item={item} />
-      ))}
+      <div className="flex flex-col items-center gap-4">
+        <AddItemDialogButton onAddItem={handleAddItem} />
+        {items.map((item) => (
+          <CardImage key={item.id} item={item} />
+        ))}
+      </div>
     </div>
   )
 }
